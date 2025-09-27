@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Smoothie Maker - AI-Powered Nutrition</title>
+    <meta name="description" content="Create perfect smoothies with AI-powered nutrition tracking, dietary preferences, and stunning visual design">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Overlay -->
+    <div class="background-overlay"></div>
+    
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="app-title">
+                        <span class="title-icon"></span>
+                        Premium Smoothie Maker
+                    </h1>
+                    <p class="app-subtitle">AI-Powered Nutrition • Personalized Recipes • Health Tracking</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                
+                <!-- Smoothie Type Selection -->
+                <section class="smoothie-types-section">
+                    <div class="glass-card">
+                        <h2 class="section-title">
+                            <span class="title-gradient">Choose Your Smoothie Style</span>
+                        </h2>
+                        <div class="smoothie-types-grid">
+                            <div class="smoothie-type-card active" data-type="quick">
+                                <div class="type-icon">⚡</div>
+                                <h3>Quick & Easy</h3>
+                                <p>Simple 3-4 ingredient smoothies ready in 2 minutes</p>
+                            </div>
+                            <div class="smoothie-type-card" data-type="protein">
+                                <div class="type-icon">💪</div>
+                                <h3>Protein Power</h3>
+                                <p>High-protein smoothies for fitness and recovery</p>
+                            </div>
+                            <div class="smoothie-type-card" data-type="detox">
+                                <div class="type-icon">🌱</div>
+                                <h3>Detox Green</h3>
+                                <p>Nutrient-dense green smoothies for cleansing</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calorie Slider Section -->
+                <section class="calorie-section">
+                    <div class="glass-card">
+                        <h2 class="section-title">
+                            <span class="title-gradient">Set Your Calorie Target</span>
+                        </h2>
+                        <div class="calorie-slider-container">
+                            <div class="calorie-display">
+                                <span class="calorie-value" id="calorieValue">350</span>
+                                <span class="calorie-unit">calories</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" id="calorieSlider" class="calorie-slider" 
+                                       min="100" max="800" value="350" step="10">
+                                <div class="slider-labels">
+                                    <span>100</span>
+                                    <span>800</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dietary Preferences -->
+                <section class="dietary-section">
+                    <div class="glass-card">
+                        <h2 class="section-title">
+                            <span class="title-gradient">Dietary Preferences</span>
+                        </h2>
+                        <div class="dietary-filters">
+                            <div class="filter-pill" data-filter="vegan">
+                                <span class="filter-icon">🌱</span>
+                                <span>Vegan</span>
+                            </div>
+                            <div class="filter-pill" data-filter="keto">
+                                <span class="filter-icon">🥑</span>
+                                <span>Keto</span>
+                            </div>
+                            <div class="filter-pill" data-filter="dairy-free">
+                                <span class="filter-icon">🥛</span>
+                                <span>Dairy-Free</span>
+                            </div>
+                            <div class="filter-pill" data-filter="gluten-free">
+                                <span class="filter-icon">🌾</span>
+                                <span>Gluten-Free</span>
+                            </div>
+                            <div class="filter-pill" data-filter="nut-free">
+                                <span class="filter-icon">🥜</span>
+                                <span>Nut-Free</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Generate Button -->
+                <section class="generate-section">
+                    <button class="generate-btn" id="generateBtn">
+                        <span class="btn-content">
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">Generate My Perfect Smoothie</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                        <div class="loading-animation hidden" id="loadingAnimation">
+                            <div class="blender-icon">🥤</div>
+                            <span>Creating your perfect smoothie...</span>
+                        </div>
+                    </button>
+                </section>
+
+                <!-- Recipe Results -->
+                <section class="recipe-section" id="recipeSection">
+                    <div class="recipe-card-container hidden" id="recipeContainer">
+                        <div class="recipe-card" id="recipeCard">
+                            <div class="card-front">
+                                <div class="recipe-header">
+                                    <h3 class="recipe-name" id="recipeName">Tropical Paradise Smoothie</h3>
+                                    <div class="recipe-meta">
+                                        <span class="calorie-badge" id="recipeCalories">350 cal</span>
+                                        <span class="time-badge" id="recipeTime">2 min</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="ingredients-section">
+                                    <h4>Ingredients</h4>
+                                    <ul class="ingredients-list" id="ingredientsList">
+                                        <!-- Populated by JavaScript -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="instructions-section">
+                                    <h4>Instructions</h4>
+                                    <p class="instructions-text" id="instructionsText">
+                                        <!-- Populated by JavaScript -->
+                                    </p>
+                                </div>
+                                
+                                <div class="card-actions">
+                                    <button class="action-btn flip-btn" id="flipBtn">
+                                        <span>📊</span> View Nutrition
+                                    </button>
+                                    <button class="action-btn favorite-btn" id="favoriteBtn">
+                                        <span class="heart-icon">🤍</span> Save Recipe
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="card-back">
+                                <div class="nutrition-header">
+                                    <h3>Nutrition Breakdown</h3>
+                                    <button class="back-btn" id="backBtn">← Back to Recipe</button>
+                                </div>
+                                
+                                <div class="nutrition-grid">
+                                    <div class="nutrition-item">
+                                        <div class="nutrition-circle calories-circle">
+                                            <span class="nutrition-value" id="nutritionCalories">350</span>
+                                            <span class="nutrition-label">Calories</span>
+                                        </div>
+                                    </div>
+                                    <div class="nutrition-item">
+                                        <div class="nutrition-circle protein-circle">
+                                            <span class="nutrition-value" id="nutritionProtein">12g</span>
+                                            <span class="nutrition-label">Protein</span>
+                                        </div>
+                                    </div>
+                                    <div class="nutrition-item">
+                                        <div class="nutrition-circle carbs-circle">
+                                            <span class="nutrition-value" id="nutritionCarbs">45g</span>
+                                            <span class="nutrition-label">Carbs</span>
+                                        </div>
+                                    </div>
+                                    <div class="nutrition-item">
+                                        <div class="nutrition-circle fat-circle">
+                                            <span class="nutrition-value" id="nutritionFat">8g</span>
+                                            <span class="nutrition-label">Fat</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="health-benefits">
+                                    <h4>Health Benefits</h4>
+                                    <ul class="benefits-list" id="benefitsList">
+                                        <!-- Populated by JavaScript -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recipe-actions-bottom">
+                            <button class="secondary-btn" id="generateAnotherBtn">
+                                🔄 Generate Another
+                            </button>
+                            <button class="primary-btn" id="shareBtn">
+                                📤 Share Recipe
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Error State -->
+                    <div class="error-container hidden" id="errorContainer">
+                        <div class="glass-card error-card">
+                            <div class="error-icon">⚠️</div>
+                            <h3>Oops! Something went wrong</h3>
+                            <p class="error-message" id="errorMessage">
+                                Unable to generate your smoothie recipe. Please try again.
+                            </p>
+                            <button class="retry-btn" id="retryBtn">
+                                🔄 Try Again
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Success Animation Overlay -->
+        <div class="success-overlay hidden" id="successOverlay">
+            <div class="confetti-container">
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+            </div>
+            <div class="success-message">
+                <div class="success-icon">🎉</div>
+                <h2>Perfect Smoothie Created!</h2>
+                <p>Your personalized recipe is ready</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
